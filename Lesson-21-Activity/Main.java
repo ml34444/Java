@@ -19,38 +19,47 @@ Suppose you are given a choice between getting 5 dollars verse getting a penny o
 Write a function allowance that solves how many days it takes.
 */
 
-void allowance(String choice){
-  int days = 1;
-  double money = 2;
-  if (choice.equals(penny)){
-    while (money < 5){
-      days += 1;
-      Math.power(money,days);
+int allowance() {
+        double money = 0.01;
+        int days = 0;
+
+        while (money < 5.00) {
+            money = money * 2;
+            days = days + 1;
+        }
+        return days;
     }
-  }
-}
 
 /*
 Challenge 2:
 Write a function addTwoNumbers that generates two random integers, then ask the user what is the sum of these two numbers.  Allow the user to keep try until they get it correct.
 */
 
-void addTwoNumbers(int guess){
-  int one = randInt(1,10);
-  int two = randInt(1,10);
-  int ans = one + two; 
-  while( (guess != ans) ){
-    System.out.println("Nope! Guess again.")
-  }
-}
+void addTwoNumbers(int num1, int num2) {
+        int correctAnswer = num1 + num2;
+        System.out.println("What is " + num1 + " + " + num2 + "?");
+        System.out.println("The correct answer is: " + correctAnswer);
+    }
 
 /*
 Challenge 3:
 Write a function GCF that accepts two integers, calculates and returns the GCF (greatest common facter) of the two integers.
 */
 
-void GCF(int one, int two){
-  int div = Math.min(one,two);
+void GCF(int a, int b) {
+        int gcf = 1;
+        int smaller = a;
+        if (b < a) {
+            smaller = b;
+        }
+        
+        for (int i = 1; i <= smaller; i++) {
+            if (a % i == 0 && b % i == 0) {
+                gcf = i;
+            }
+        }
+        return gcf;
+    }
   
 }
 
@@ -65,6 +74,69 @@ Select from the following choices:
 3 - Calculate the GCF of two integers
 4 - Exit Looney Tune System
 */
+
+void LooneyTunesMenu {
+     int allowance() {
+        double money = 0.01;
+        int days = 0;
+        
+        while (money < 5.00) {
+            money = money * 2;
+            days = days + 1;
+        }
+        return days;
+    }
+
+     int addTwoNumbers(int num1, int num2) {
+        int correctAnswer = num1 + num2;
+        System.out.println("What is " + num1 + " + " + num2 + "?");
+        System.out.println("The correct answer is: " + correctAnswer);
+    }
+
+    int GCF(int a, int b) {
+        int gcf = 1;
+        int smaller = a;
+        if (b < a) {
+            smaller = b;
+        }
+        
+        for (int i = 1; i <= smaller; i++) {
+            if (a % i == 0 && b % i == 0) {
+                gcf = i;
+            }
+        }
+        return gcf;
+    }
+
+    void menu(int choice) {
+        System.out.println("Welcome Looney Tune's System");
+        System.out.println("Select from the following choices:");
+        System.out.println("1 - Allowance");
+        System.out.println("2 - Addition game");
+        System.out.println("3 - Calculate the GCF of two integers");
+        System.out.println("4 - Exit Looney Tune System");
+        System.out.println("You selected: " + choice);
+        System.out.println("---------------------------");
+
+        if (choice == 1) {
+            int days = allowance();
+            System.out.println("Days to reach $5: " + days);
+        } 
+        else if (choice == 2) {
+            addTwoNumbers(int one, int two);
+        } 
+        else if (choice == 3) {
+            int result = GCF(int three, int four);
+            System.out.println("The GCF of " + three + " and " + four + " is: " + result);
+        } 
+        else if (choice == 4) {
+            System.out.println("Goodbye!");
+        } 
+        else {
+            System.out.println("Invalid choice. Please choose 1, 2, 3, or 4.");
+        }
+        System.out.println();
+    }
 
 /*
 Bonus Challenge:
