@@ -146,7 +146,30 @@ class Main {
         return bld;
     }
 
+String EncryptTwo (String txt){
+	String bld=“”;
+	
+	for(int x = 0; x <= txt.length()-1;x++){
+		char ch = txt.charAt (x);
+		int ascii = (int) ch;
+
+		if (ch == ‘Z’) {
+		    ascii = 65;
+		}
+		else if (‘z’){
+		    ascii = 97;
+	    }
+	    else {
+            ascii += 2
+        }
+        bld += (char)ascii;
+    }
+	return bld;
+}
+
+
     void init() {
-        System.out.println(EncryptOne("Hello World"));
+        String test = EncryptOne("Hello World")
+        System.out.println(EncryptOne(test));
     }
 }
