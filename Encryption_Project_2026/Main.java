@@ -239,6 +239,253 @@ class Main {
         return bld;
     }
 
+    String DecryptOne(String txt) {
+    String bld = "";
+
+    for (int x = 0; x < txt.length(); x++) {
+        char ch = txt.charAt(x);
+
+        if (ch == ' ') {
+            bld += " ";
+        } else {
+            if (x + 1 >= txt.length()) {
+                break;
+            }
+
+            String code = txt.substring(x, x + 2);
+
+            if (code.equals("A1")) {
+                bld += "A";
+            } else if (code.equals("A2")) {
+                bld += "B";
+            } else if (code.equals("A3")) {
+                bld += "C";
+            } else if (code.equals("A4")) {
+                bld += "D";
+            } else if (code.equals("A5")) {
+                bld += "E";
+            } else if (code.equals("A6")) {
+                bld += "F";
+            } else if (code.equals("A7")) {
+                bld += "G";
+            } else if (code.equals("A8")) {
+                bld += "H";
+            } else if (code.equals("B1")) {
+                bld += "I";
+            } else if (code.equals("B2")) {
+                bld += "J";
+            } else if (code.equals("B3")) {
+                bld += "K";
+            } else if (code.equals("B4")) {
+                bld += "L";
+            } else if (code.equals("B5")) {
+                bld += "M";
+            } else if (code.equals("B6")) {
+                bld += "N";
+            } else if (code.equals("B7")) {
+                bld += "O";
+            } else if (code.equals("B8")) {
+                bld += "P";
+            } else if (code.equals("C1")) {
+                bld += "Q";
+            } else if (code.equals("C2")) {
+                bld += "R";
+            } else if (code.equals("C3")) {
+                bld += "S";
+            } else if (code.equals("C4")) {
+                bld += "T";
+            } else if (code.equals("C5")) {
+                bld += "U";
+            } else if (code.equals("C6")) {
+                bld += "V";
+            } else if (code.equals("C7")) {
+                bld += "W";
+            } else if (code.equals("C8")) {
+                bld += "X";
+            } else if (code.equals("D1")) {
+                bld += "Y";
+            } else if (code.equals("D2")) {
+                bld += "Z";
+            } else if (code.equals("D3")) {
+                bld += "a";
+            } else if (code.equals("D4")) {
+                bld += "b";
+            } else if (code.equals("D5")) {
+                bld += "c";
+            } else if (code.equals("D6")) {
+                bld += "d";
+            } else if (code.equals("D7")) {
+                bld += "e";
+            } else if (code.equals("D8")) {
+                bld += "f";
+            } else if (code.equals("E1")) {
+                bld += "g";
+            } else if (code.equals("E2")) {
+                bld += "h";
+            } else if (code.equals("E3")) {
+                bld += "i";
+            } else if (code.equals("E4")) {
+                bld += "j";
+            } else if (code.equals("E5")) {
+                bld += "k";
+            } else if (code.equals("E6")) {
+                bld += "l";
+            } else if (code.equals("E7")) {
+                bld += "m";
+            } else if (code.equals("E8")) {
+                bld += "n";
+            } else if (code.equals("F1")) {
+                bld += "o";
+            } else if (code.equals("F2")) {
+                bld += "p";
+            } else if (code.equals("F3")) {
+                bld += "q";
+            } else if (code.equals("F4")) {
+                bld += "r";
+            } else if (code.equals("F5")) {
+                bld += "s";
+            } else if (code.equals("F6")) {
+                bld += "t";
+            } else if (code.equals("F7")) {
+                bld += "u";
+            } else if (code.equals("F8")) {
+                bld += "v";
+            } else if (code.equals("G1")) {
+                bld += "w";
+            } else if (code.equals("G2")) {
+                bld += "x";
+            } else if (code.equals("G3")) {
+                bld += "y";
+            } else if (code.equals("G4")) {
+                bld += "z";
+            } else if (code.equals("G5")) {
+                bld += ".";
+            } else if (code.equals("G6")) {
+                bld += ",";
+            } else if (code.equals("G7")) {
+                bld += "1";
+            } else if (code.equals("G8")) {
+                bld += "2";
+            } else if (code.equals("H1")) {
+                bld += "3";
+            } else if (code.equals("H2")) {
+                bld += "4";
+            } else if (code.equals("H3")) {
+                bld += "5";
+            } else if (code.equals("H4")) {
+                bld += "6";
+            } else if (code.equals("H5")) {
+                bld += "7";
+            } else if (code.equals("H6")) {
+                bld += "8";
+            } else if (code.equals("H7")) {
+                bld += "9";
+            } else if (code.equals("H8")) {
+                bld += "0";
+            }
+
+            x++;
+        }
+    }
+
+    return bld;
+}
+
+    String DecryptTwo(String txt) {
+    String bld = "";
+
+    for (int x = 0; x <= txt.length() - 1; x++) {
+        char ch = txt.charAt(x);
+        int ascii = (int) ch;
+
+        if (ch == 'A') {
+            ascii = 89;
+        } else if (ch == 'B') {
+            ascii = 90;
+        } else if (ch == 'a') {
+            ascii = 121;
+        } else if (ch == 'b') {
+            ascii = 122;
+        } else if ((ch >= 'C' && ch <= 'Z') ||
+                   (ch >= 'c' && ch <= 'z')) {
+            ascii -= 2;
+        }
+
+        bld += (char) ascii;
+    }
+
+    return bld;
+}
+
+    String DecryptThree(String txt) {
+    String bld = "";
+    String[] codes = txt.split(" ");
+
+    for (int x = 0; x < codes.length; x++) {
+        String code = codes[x];
+
+        if (code.equals(".-")) {
+            bld += "A";
+        } else if (code.equals("-...")) {
+            bld += "B";
+        } else if (code.equals("-.-.")) {
+            bld += "C";
+        } else if (code.equals("-..")) {
+            bld += "D";
+        } else if (code.equals(".")) {
+            bld += "E";
+        } else if (code.equals("..-.")) {
+            bld += "F";
+        } else if (code.equals("--.")) {
+            bld += "G";
+        } else if (code.equals("....")) {
+            bld += "H";
+        } else if (code.equals("..")) {
+            bld += "I";
+        } else if (code.equals(".---")) {
+            bld += "J";
+        } else if (code.equals("-.-")) {
+            bld += "K";
+        } else if (code.equals(".-..")) {
+            bld += "L";
+        } else if (code.equals("--")) {
+            bld += "M";
+        } else if (code.equals("-.")) {
+            bld += "N";
+        } else if (code.equals("---")) {
+            bld += "O";
+        } else if (code.equals(".--.")) {
+            bld += "P";
+        } else if (code.equals("--.-")) {
+            bld += "Q";
+        } else if (code.equals(".-.")) {
+            bld += "R";
+        } else if (code.equals("...")) {
+            bld += "S";
+        } else if (code.equals("-")) {
+            bld += "T";
+        } else if (code.equals("..-")) {
+            bld += "U";
+        } else if (code.equals("...-")) {
+            bld += "V";
+        } else if (code.equals(".--")) {
+            bld += "W";
+        } else if (code.equals("-..-")) {
+            bld += "X";
+        } else if (code.equals("-.--")) {
+            bld += "Y";
+        } else if (code.equals("--..")) {
+            bld += "Z";
+        } else if (code.equals("/")) {
+            bld += " ";
+        }
+    }
+
+    return bld;
+}
+            
+    }
+
     void init() {
         String test = "Hello World";
 
